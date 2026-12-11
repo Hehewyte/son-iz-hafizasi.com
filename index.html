@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Son İz Hafızası</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f3efe3;
+      color: #303b30;
+      font-family: Georgia, serif;
+    }
+
+    header {
+      background: #263d30;
+      color: #f5eedb;
+      padding: 22px 8%;
+      border-bottom: 5px solid #b49a65;
+    }
+
+    .top-label {
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: #d3c39c;
+    }
+
+    header h1 {
+      font-size: 32px;
+      margin: 12px 0 5px;
+    }
+
+    header p {
+      font-size: 14px;
+      color: #ded8c5;
+    }
+
+    nav {
+      background: #e6dfce;
+      padding: 13px 8%;
+      border-bottom: 1px solid #c9bea6;
+    }
+
+    nav a {
+      color: #344a37;
+      text-decoration: none;
+      margin-right: 25px;
+      font-size: 14px;
+    }
+
+    .hero {
+      padding: 75px 8%;
+      background: #354b3b;
+      color: #fff8e9;
+      text-align: center;
+    }
+
+    .hero small {
+      letter-spacing: 4px;
+      color: #d9c99e;
+    }
+
+    .hero h2 {
+      font-size: 42px;
+      margin: 20px 0;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: auto;
+      line-height: 1.8;
+      color: #e4e1d3;
+    }
+
+    .section {
+      padding: 45px 8%;
+    }
+
+    .section h2 {
+      font-size: 29px;
+      border-bottom: 2px solid #b49a65;
+      padding-bottom: 12px;
+    }
+
+    .intro {
+      line-height: 1.8;
+      max-width: 750px;
+    }
+
+    /* EARTH MAP BUTTON */
+
+    .extinction-map-button {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 15px 28px;
+      background: #263d30;
+      color: #f5eedb;
+      border: 1px solid #b49a65;
+      text-decoration: none;
+      font-family: Georgia, serif;
+      font-size: 15px;
+      letter-spacing: 1px;
+      transition: 0.3s;
+    }
+
+    .extinction-map-button:hover {
+      background: #b49a65;
+      color: #101810;
+      transform: translateY(-3px);
+    }
+
+    #search {
+      width: 100%;
+      max-width: 500px;
+      padding: 14px;
+      margin: 20px 0;
+      border: 1px solid #b9ad91;
+      background: #fffdf6;
+      font-size: 15px;
+      border-radius: 4px;
+    }
+
+    .animal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .animal-card {
+      background: #fffdf6;
+      border: 1px solid #d6cbb3;
+      border-top: 4px solid #647b5d;
+      padding: 20px;
+      min-height: 125px;
+      transition: transform 0.2s;
+    }
+
+    .animal-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .animal-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .animal-number {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: #8b7952;
+    }
+
+    .animal-card h3 {
+      font-size: 19px;
+      margin: 12px 0 8px;
+    }
+
+    .animal-card p {
+      font-size: 12px;
+      color: #77715f;
+    }
+
+    #count {
+      color: #77715f;
+      font-size: 14px;
+    }
+
+    footer {
+      background: #263d30;
+      color: #e8dfc9;
+      text-align: center;
+      padding: 30px;
+      margin-top: 30px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h2 {
+        font-size: 30px;
+      }
+
+      header h1 {
+        font-size: 25px;
+      }
+
+      nav a {
+        display: inline-block;
+        margin: 5px 12px 5px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="top-label">DOĞA TARİHİ ARŞİVİ</div>
+    <h1>Son İz Hafızası</h1>
+    <p>Unutulmuş türlerin hikâyelerini keşfedin.</p>
+  </header>
+
+  <nav>
+    <a href="#anasayfa">Ana Sayfa</a>
+    <a href="#hakkimizda">Hakkımızda</a>
+    <a href="#hayvanlar">Hayvan Arşivi</a>
+  </nav>
+
+  <section class="hero" id="anasayfa">
+    <small>DOĞANIN KAYIP HİKÂYELERİ</small>
+    <h2>Artık Aramızda Olmayanlar</h2>
+    <p>
+      Bir zamanlar dünyamızda yaşamış, farklı özellikleriyle
+      doğaya iz bırakmış hayvanları tanıyın.
+      Onların yaşamlarını, yaşadıkları yerleri ve
+      yok oluşlarının ardındaki hikâyeleri keşfedin.
+    </p>
+  </section>
+
+  <!-- ABOUT SECTION -->
+
+  <section class="section" id="hakkimizda">
+    <h2>Ansiklopedimiz Hakkında</h2>
+
+    <p class="intro">
+      Bu ansiklopedi, nesli tükenmiş hayvanları tanıtmak,
+      onların özelliklerini ve tarihlerini belgelemek
+      amacıyla hazırlanmıştır. Her türün kendine ait
+      bir bilgi sayfası bulunacaktır.
+    </p>
+
+    <a href="map.html" class="extinction-map-button">
+      🌍 Dünya'ya giriş
+    </a>
+  </section>
+
+  <!-- ANIMAL ARCHIVE SECTION -->
+
+  <section class="section" id="hayvanlar">
+    <h2>Hayvan Arşivi</h2>
+    <p>Ansiklopedimizdeki hayvanları keşfedin.</p>
+
+    <input
+      type="text"
+      id="search"
+      placeholder="Hayvan ara... (Örn: Kakawahie)"
+      oninput="searchAnimals()"
+    >
+
+    <p id="count">41 hayvan listeleniyor.</p>
+
+    <div class="animal-grid" id="animalGrid"></div>
+  </section>
+
+  <footer>
+    <p>NESLİ TÜKENMİŞ HAYVANLAR</p>
+    <p>Geçmişi tanı, doğayı koru.</p>
+  </footer>
+
+  <script>
+    const animals = [
+      "Rodrigues Solitaire",
+      "Steller's Sea Cow",
+      "Sardinian Pika",
+      "Bluebuck",
+      "Spectacled Cormorant",
+      "Kioea",
+      "Cuban Macaw",
+      "Falkland Island Wolf",
+      "Labrador Duck",
+      "Quagga",
+      "Eastern Hare-Wallaby",
+      "Sea Mink",
+      "Huia",
+      "Auckland Island Merganser",
+      "Pig-footed Bandicoot",
+      "Schomburgk's Deer",
+      "Desert Rat-Kangaroo",
+      "Toolache Wallaby",
+      "Lesser Bilby",
+      "Crescent Nail-tail Wallaby",
+      "Kakawahie",
+      "Japanese Sea Lion",
+      "Southern Gastric Brooding Frog",
+      "Northern Gastric Brooding Frog",
+      "Golden Toad",
+      "Chinese Paddlefish",
+      "Christmas Island Pipistrelle",
+      "Bramble Cay Melomys",
+      "Western Black Rhinoceros",
+      "Rocky Mountain Locust",
+      "Pyrenean Ibex (Bucardo)",
+      "Thylacine (Tasmanian Tiger)",
+      "Caribbean Monk Seal",
+      "Pinta Island Giant Tortoise",
+      "Guam Flying Fox",
+      "Saddle-backed Rodrigues Giant Tortoise",
+      "Splendid Poison Frog",
+      "Reunion Giant Tortoise",
+      "Norfolk Island Kaka",
+      "Kangaroo Island Emu",
+      "Laughing Owl (Sceloglaux albifacies)"
+    ];
+
+    const grid = document.getElementById("animalGrid");
+
+    function createFileName(animal) {
+      // Keep the existing Steller's Sea Cow page filename.
+      if (animal === "Steller's Sea Cow") {
+        return "steller-s-sea-cow.html";
+      }
+
+      // Keep the existing page filenames.
+      if (animal === "Rodrigues Solitaire") {
+        return "rodrigues-solitaire.html";
+      }
+
+      if (animal === "Kakawahie") {
+        return "kakawahie.html";
+      }
+
+      return animal
+        .toLowerCase()
+        .replace(/\(.*?\)/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") + ".html";
+    }
+
+    function displayAnimals(list) {
+      grid.innerHTML = "";
+
+      list.forEach((animal) => {
+        const card = document.createElement("article");
+        card.className = "animal-card";
+
+        const number = animals.indexOf(animal) + 1;
+
+        const label = document.createElement("span");
+        label.className = "animal-number";
+        label.textContent =
+          "TÜR NO: " + String(number).padStart(2, "0");
+
+        const title = document.createElement("h3");
+        title.textContent = animal;
+
+        const description = document.createElement("p");
+        description.textContent =
+          "Bilgi sayfasını görüntüle →";
+
+        const link = document.createElement("a");
+        link.className = "animal-link";
+
+        link.href =
+          "hayvanlar/" + createFileName(animal);
+
+        card.append(label, title, description);
+        link.appendChild(card);
+        grid.appendChild(link);
+      });
+
+      document.getElementById("count").textContent =
+        list.length + " hayvan listeleniyor.";
+    }
+
+    function searchAnimals() {
+      const search = document
+        .getElementById("search")
+        .value.toLowerCase();
+
+      const filtered = animals.filter(animal =>
+        animal.toLowerCase().includes(search)
+      );
+
+      displayAnimals(filtered);
+    }
+
+    displayAnimals(animals);
+  </script>
+
+</body>
+</html>

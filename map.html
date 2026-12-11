@@ -1,0 +1,420 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Extinction Map</title>
+
+    <script src="https://unpkg.com/globe.gl"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080d13;
+            color: #f5eedb;
+            font-family: Georgia, serif;
+            overflow: hidden;
+        }
+
+        header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 25px;
+            text-align: center;
+            z-index: 2;
+            background: linear-gradient(
+                to bottom,
+                rgba(8,13,19,0.95),
+                transparent
+            );
+            pointer-events: none;
+        }
+
+        .top-label {
+            color: #c5aa73;
+            letter-spacing: 4px;
+            font-size: 11px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 30px;
+            font-weight: normal;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            color: #c4c4bd;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        #globe-container {
+            width: 100vw;
+            height: 100vh;
+        }
+
+        .back-link {
+            position: absolute;
+            bottom: 25px;
+            left: 25px;
+            z-index: 3;
+            color: #d3c39c;
+            text-decoration: none;
+            border: 1px solid #8b7955;
+            padding: 12px 18px;
+            font-size: 13px;
+            background: rgba(8,13,19,0.8);
+        }
+
+        .back-link:hover {
+            background: #263d30;
+        }
+
+        .map-info {
+            position: absolute;
+            bottom: 25px;
+            right: 25px;
+            z-index: 2;
+            color: #d3c39c;
+            font-size: 12px;
+            text-align: right;
+            line-height: 1.8;
+            background: rgba(8,13,19,0.75);
+            padding: 12px 16px;
+            border: 1px solid #695b3e;
+        }
+
+        .gold-dot {
+            color: #e3bd65;
+        }
+
+        /* GOLDEN ANIMAL ICONS */
+
+        .animal-marker {
+            position: relative;
+            cursor: pointer;
+            pointer-events: auto;
+            font-size: 23px;
+            line-height: 1;
+            filter: sepia(1) saturate(5) hue-rotate(350deg)
+                    brightness(1.15);
+            text-shadow:
+                0 0 5px #e3bd65,
+                0 0 12px rgba(227,189,101,0.8);
+            transition: transform 0.2s ease;
+            user-select: none;
+        }
+
+        .animal-marker:hover {
+            transform: scale(1.6);
+            z-index: 1000;
+        }
+
+        /* ANIMAL NAME ON HOVER */
+
+        .animal-marker::after {
+            content: attr(data-name);
+            position: absolute;
+            bottom: 135%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #17251d;
+            color: #f5eedb;
+            border: 1px solid #c5aa73;
+            padding: 7px 10px;
+            font-family: Georgia, serif;
+            font-size: 12px;
+            white-space: nowrap;
+            border-radius: 3px;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            filter: none;
+            text-shadow: none;
+        }
+
+        .animal-marker:hover::after {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 23px;
+            }
+
+            .subtitle {
+                font-size: 11px;
+            }
+
+            .map-info {
+                bottom: 85px;
+                right: 15px;
+                font-size: 10px;
+            }
+
+            .animal-marker {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="top-label">NATURAL HISTORY COLLECTION</div>
+    <h1>The Extinction Map</h1>
+    <p class="subtitle">
+        Exploring the places once inhabited by extinct animals
+    </p>
+</header>
+
+<div id="globe-container"></div>
+
+<a href="index.html" class="back-link">
+    ← Back to Home
+</a>
+
+<div class="map-info">
+    <span class="gold-dot">●</span> 41 extinct animals<br>
+    Click an animal icon to explore its page.
+</div>
+
+<script>
+
+// =====================================
+// THE 41 ANIMAL LOCATIONS
+// =====================================
+
+const locations = [
+
+    { name: "Rodrigues Solitaire", lat: -19.7, lng: 63.4 },
+    { name: "Steller's Sea Cow", lat: 54.8, lng: 166.2 },
+    { name: "Sardinian Pika", lat: 40.0, lng: 9.0 },
+    { name: "Bluebuck", lat: -34.0, lng: 19.0 },
+    { name: "Spectacled Cormorant", lat: 55.0, lng: 166.0 },
+    { name: "Kioea", lat: 19.6, lng: -155.5 },
+    { name: "Cuban Macaw", lat: 21.5, lng: -78.5 },
+    { name: "Falkland Island Wolf", lat: -51.7, lng: -59.0 },
+    { name: "Labrador Duck", lat: 53.0, lng: -56.0 },
+    { name: "Quagga", lat: -33.9, lng: 18.4 },
+    { name: "Eastern Hare-Wallaby", lat: -32.0, lng: 145.0 },
+    { name: "Sea Mink", lat: 44.0, lng: -68.0 },
+    { name: "Huia", lat: -40.0, lng: 175.0 },
+    { name: "Auckland Island Merganser", lat: -50.7, lng: 166.0 },
+    { name: "Pig-footed Bandicoot", lat: -25.0, lng: 133.0 },
+    { name: "Schomburgk's Deer", lat: 14.0, lng: 100.0 },
+    { name: "Desert Rat-Kangaroo", lat: -25.0, lng: 133.0 },
+    { name: "Toolache Wallaby", lat: -36.0, lng: 140.0 },
+    { name: "Lesser Bilby", lat: -24.0, lng: 133.0 },
+    { name: "Crescent Nail-tail Wallaby", lat: -22.0, lng: 147.0 },
+    { name: "Kakawahie", lat: 21.1, lng: -156.9 },
+    { name: "Japanese Sea Lion", lat: 37.2, lng: 131.9 },
+    { name: "Southern Gastric Brooding Frog", lat: -25.0, lng: 152.0 },
+    { name: "Northern Gastric Brooding Frog", lat: -17.0, lng: 145.0 },
+    { name: "Golden Toad", lat: 10.3, lng: -84.8 },
+    { name: "Chinese Paddlefish", lat: 30.5, lng: 114.0 },
+    { name: "Christmas Island Pipistrelle", lat: -10.5, lng: 105.6 },
+    { name: "Bramble Cay Melomys", lat: -9.1, lng: 143.8 },
+    { name: "Western Black Rhinoceros", lat: 6.0, lng: 12.0 },
+    { name: "Rocky Mountain Locust", lat: 40.0, lng: -100.0 },
+    { name: "Pyrenean Ibex (Bucardo)", lat: 42.6, lng: -0.1 },
+    { name: "Thylacine (Tasmanian Tiger)", lat: -42.9, lng: 147.3 },
+    { name: "Caribbean Monk Seal", lat: 15.0, lng: -79.0 },
+    { name: "Pinta Island Giant Tortoise", lat: -0.6, lng: -90.7 },
+    { name: "Guam Flying Fox", lat: 13.45, lng: 144.8 },
+    { name: "Saddle-backed Rodrigues Giant Tortoise", lat: -19.7, lng: 63.4 },
+    { name: "Splendid Poison Frog", lat: 8.5, lng: -82.8 },
+    { name: "Reunion Giant Tortoise", lat: -21.1, lng: 55.5 },
+    { name: "Norfolk Island Kaka", lat: -29.0, lng: 167.95 },
+    { name: "Kangaroo Island Emu", lat: -35.8, lng: 137.2 },
+    { name: "Laughing Owl (Sceloglaux albifacies)", lat: -43.5, lng: 172.5 }
+
+];
+
+
+// =====================================
+// ANIMAL ICONS
+// =====================================
+
+const animalIcons = {
+
+    "Rodrigues Solitaire": "🦤",
+    "Steller's Sea Cow": "🐋",
+    "Sardinian Pika": "🐇",
+    "Bluebuck": "🦌",
+    "Spectacled Cormorant": "🐦",
+    "Kioea": "🐦",
+    "Cuban Macaw": "🦜",
+    "Falkland Island Wolf": "🐺",
+    "Labrador Duck": "🦆",
+    "Quagga": "🦓",
+    "Eastern Hare-Wallaby": "🦘",
+    "Sea Mink": "🦦",
+    "Huia": "🐦",
+    "Auckland Island Merganser": "🦆",
+    "Pig-footed Bandicoot": "🐾",
+    "Schomburgk's Deer": "🦌",
+    "Desert Rat-Kangaroo": "🦘",
+    "Toolache Wallaby": "🦘",
+    "Lesser Bilby": "🐰",
+    "Crescent Nail-tail Wallaby": "🦘",
+    "Kakawahie": "🐦",
+    "Japanese Sea Lion": "🦭",
+    "Southern Gastric Brooding Frog": "🐸",
+    "Northern Gastric Brooding Frog": "🐸",
+    "Golden Toad": "🐸",
+    "Chinese Paddlefish": "🐟",
+    "Christmas Island Pipistrelle": "🦇",
+    "Bramble Cay Melomys": "🐭",
+    "Western Black Rhinoceros": "🦏",
+    "Rocky Mountain Locust": "🦗",
+    "Pyrenean Ibex (Bucardo)": "🐐",
+    "Thylacine (Tasmanian Tiger)": "🐺",
+    "Caribbean Monk Seal": "🦭",
+    "Pinta Island Giant Tortoise": "🐢",
+    "Guam Flying Fox": "🦇",
+    "Saddle-backed Rodrigues Giant Tortoise": "🐢",
+    "Splendid Poison Frog": "🐸",
+    "Reunion Giant Tortoise": "🐢",
+    "Norfolk Island Kaka": "🦜",
+    "Kangaroo Island Emu": "🪶",
+    "Laughing Owl (Sceloglaux albifacies)": "🦉"
+
+};
+
+
+// =====================================
+// ANIMAL PAGE FILENAMES
+// =====================================
+
+function createFileName(animal) {
+
+    if (animal === "Steller's Sea Cow") {
+        return "steller-s-sea-cow.html";
+    }
+
+    if (animal === "Rodrigues Solitaire") {
+        return "rodrigues-solitaire.html";
+    }
+
+    if (animal === "Kakawahie") {
+        return "kakawahie.html";
+    }
+
+    return animal
+        .toLowerCase()
+        .replace(/\(.*?\)/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") + ".html";
+}
+
+
+// =====================================
+// CREATE THE GLOBE
+// =====================================
+
+const globe = Globe()
+    (document.getElementById('globe-container'))
+
+    .globeImageUrl(
+        'https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg'
+    )
+
+    .backgroundImageUrl(
+        'https://unpkg.com/three-globe/example/img/night-sky.png'
+    )
+
+    .showAtmosphere(true)
+    .atmosphereColor('#6da8d6')
+    .atmosphereAltitude(0.18)
+
+    // ANIMAL ICON MARKERS
+
+    .htmlElementsData(locations)
+
+    .htmlLat(d => d.lat)
+    .htmlLng(d => d.lng)
+    .htmlAltitude(0.025)
+
+    .htmlElement(d => {
+
+        const marker = document.createElement('div');
+
+        marker.className = 'animal-marker';
+
+        marker.textContent = animalIcons[d.name] || '🐾';
+
+        marker.setAttribute('data-name', d.name);
+
+        marker.title = d.name + " — Click to explore";
+
+        marker.addEventListener('click', (event) => {
+
+            event.stopPropagation();
+
+            window.location.href =
+                "hayvanlar/" + createFileName(d.name);
+
+        });
+
+        return marker;
+
+    })
+
+    .width(window.innerWidth)
+    .height(window.innerHeight);
+
+
+// =====================================
+// INITIAL CAMERA POSITION
+// =====================================
+
+globe.pointOfView({
+    lat: 20,
+    lng: 10,
+    altitude: 2.5
+}, 0);
+
+
+// =====================================
+// ROTATION AND ZOOM
+// =====================================
+
+const controls = globe.controls();
+
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.35;
+controls.enableDamping = true;
+controls.minDistance = 150;
+controls.maxDistance = 500;
+
+
+// =====================================
+// RESIZE
+// =====================================
+
+window.addEventListener('resize', () => {
+
+    globe
+        .width(window.innerWidth)
+        .height(window.innerHeight);
+
+});
+
+</script>
+
+</body>
+</html>

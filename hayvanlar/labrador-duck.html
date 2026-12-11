@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Labrador Duck | Doğa Tarihi Arşivi</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f0e5;color:#29372d;font-family:Georgia,serif}
+header{background:#263d30;color:#f4f0e5;padding:30px 20px;text-align:center;border-bottom:5px solid #b69a58}
+header h1{margin:8px 0;font-size:30px}
+header p{color:#d8c99e;letter-spacing:2px;font-size:12px}
+main{max-width:1000px;margin:35px auto;padding:0 20px}
+.back{color:#526b50;text-decoration:none;font-weight:bold}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:25px;align-items:center}
+.hero img{width:100%;border:8px solid white;box-shadow:0 3px 12px #0002}
+h2{color:#526b50;border-bottom:1px solid #c9bd9e;padding-bottom:8px;margin-top:30px}
+section{line-height:1.8}
+.qr{text-align:center;background:#e9e3d3;padding:25px;margin-top:35px}
+#qrcode{display:flex;justify-content:center;margin:20px auto}
+footer{text-align:center;background:#263d30;color:#e8dfc9;padding:25px;margin-top:50px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
+.animal-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 40px;
+    padding: 20px;
+    background: #e6dfce;
+    border-top: 2px solid #b69a58;
+    border-bottom: 2px solid #b69a58;
+}
+
+.animal-navigation a {
+    color: #263d30;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 15px;
+    border: 1px solid #b69a58;
+    background: #fffdf7;
+    transition: 0.2s;
+}
+
+.animal-navigation a:hover {
+    background: #263d30;
+    color: #f5eedb;
+}
+
+@media (max-width: 500px) {
+    .animal-navigation {
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .animal-navigation a {
+        padding: 8px;
+        font-size: 13px;
+    }
+}</style>
+</head>
+<body>
+<header>
+<p>DOĞA TARİHİ ARŞİVİ · TÜR NO: 9</p>
+<h1>Labrador Duck</h1>
+<p>CAMPTOHYLA MARIL A</p>
+</header>
+<main>
+<a class="back" href="../index.html">← Hayvan Arşivine Dön</a>
+<div class="hero">
+<img src="labrador-duck.jpg" alt="Labrador Duck">
+<div>
+<h2>Genel Bilgiler</h2>
+<p>Labrador Duck, Kuzey Amerika'da yaşamış, deniz kıyılarında beslenen bir ördek türüydü. Erkeklerinin siyah ve beyaz tüyleri, dişilerinin ise daha sade renkleri vardı. Nadir görülmesiyle tanınıyordu.</p>
+<p><b>Bilimsel adı:</b> Camptorhynchus labradorius</p>
+<p><b>Yaşadığı yer:</b> Kuzey Amerika'nın Atlantik kıyıları</p>
+<p><b>Son bilinen kayıt:</b> 1878</p>
+</div>
+</div>
+<section>
+<h2>Yaşam Alanı</h2>
+<p>Yaz aylarında Kuzey Amerika'nın kuzeydoğusunda, özellikle Labrador çevresinde ürediği düşünülmektedir. Kış aylarında daha güneye, Atlantik kıyılarına göç ediyordu.</p>
+<h2>Beslenme</h2>
+<p>Başlıca küçük deniz canlılarıyla besleniyordu. Deniz tabanındaki yumuşakçaları ve kabuklu canlıları bulup tüketmek için gagasını kullanıyordu.</p>
+<h2>Nesli Neden Tükendi?</h2>
+<p>Yoğun avlanma ve kıyı habitatlarındaki değişiklikler türün azalmasına katkıda bulunmuş olabilir. Bununla birlikte, Labrador Duck'ın neden bu kadar nadir olduğu ve neslinin tam olarak neden tükendiği hâlâ kesin biçimde bilinmemektedir.</p>
+<h2>İlginç Bilgiler</h2>
+<p>Labrador Duck, Kuzey Amerika'da nesli tükenen ilk kuş türlerinden biri olarak bilinir. Günümüzde müzelerde korunan örnekleri sayesinde görünüşü hakkında bilgi sahibiyiz.</p>
+</section>
+<div class="qr">
+<h2>Bu Hayvanın QR Kodu</h2>
+<div id="qrcode"></div>
+<p id="qr-message">QR kodu hazırlanıyor...</p>
+</div>
+<div class="animal-navigation" id="animal-navigation"></div></main>
+<footer><b>NESLİ TÜKENMİŞ HAYVANLAR</b><p>Geçmişi tanı, doğayı koru.</p></footer>
+<script>
+const qrContainer=document.getElementById("qrcode");
+const qrMessage=document.getElementById("qr-message");
+if(location.protocol==="file:"||location.hostname==="localhost"||location.hostname==="127.0.0.1"){
+qrMessage.textContent="Web sitesi yayımlandığında QR kodu oluşturulacaktır.";
+}else{
+new QRCode(qrContainer,{text:window.location.href,width:200,height:200,colorDark:"#263d30",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});
+qrMessage.textContent="Bu QR kod doğrudan Labrador Duck sayfasına yönlendirir.";
+}
+</script>
+
+<script>
+const animals = [
+    "rodrigues-solitaire.html",
+    "steller-s-sea-cow.html",
+    "sardinian-pika.html",
+    "bluebuck.html",
+    "spectacled-cormorant.html",
+    "kioea.html",
+    "cuban-macaw.html",
+    "falkland-island-wolf.html",
+    "labrador-duck.html",
+    "quagga.html",
+    "eastern-hare-wallaby.html",
+    "sea-mink.html",
+    "huia.html",
+    "auckland-island-merganser.html",
+    "pig-footed-bandicoot.html",
+    "schomburgk-s-deer.html",
+    "desert-rat-kangaroo.html",
+    "toolache-wallaby.html",
+    "lesser-bilby.html",
+    "crescent-nail-tail-wallaby.html",
+    "kakawahie.html",
+    "japanese-sea-lion.html",
+    "southern-gastric-brooding-frog.html",
+    "northern-gastric-brooding-frog.html",
+    "golden-toad.html",
+    "chinese-paddlefish.html",
+    "christmas-island-pipistrelle.html",
+    "bramble-cay-melomys.html",
+    "western-black-rhinoceros.html",
+    "rocky-mountain-locust.html",
+    "pyrenean-ibex.html",
+    "thylacine.html",
+    "caribbean-monk-seal.html",
+    "pinta-island-giant-tortoise.html",
+    "guam-flying-fox.html",
+    "saddle-backed-rodrigues-giant-tortoise.html",
+    "splendid-poison-frog.html",
+    "reunion-giant-tortoise.html",
+    "norfolk-island-kaka.html",
+    "kangaroo-island-emu.html",
+    "laughing-owl.html"
+];
+
+const currentAnimal = window.location.pathname
+    .split("/")
+    .pop()
+    .toLowerCase();
+
+const currentIndex = animals.indexOf(currentAnimal);
+const navigation = document.getElementById("animal-navigation");
+
+if (currentIndex !== -1) {
+
+    let navigationHTML = "";
+
+    if (currentIndex > 0) {
+        navigationHTML += `
+            <a href="${animals[currentIndex - 1]}">
+                ← Önceki Hayvan
+            </a>
+        `;
+    } else {
+        navigationHTML += `<span></span>`;
+    }
+
+    if (currentIndex < animals.length - 1) {
+        navigationHTML += `
+            <a href="${animals[currentIndex + 1]}">
+                Sonraki Hayvan →
+            </a>
+        `;
+    }
+
+    navigation.innerHTML = navigationHTML;
+}
+</script>
+</body>
+</html>
